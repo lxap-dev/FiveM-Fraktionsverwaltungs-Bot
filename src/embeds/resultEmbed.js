@@ -3,8 +3,11 @@ const {
     TextDisplayBuilder,
     SeparatorBuilder,
     SeparatorSpacingSize,
-    ContainerBuilder
+    ContainerBuilder,
+    SectionBuilder,
+    ThumbnailBuilder
 } = require('discord.js');
+const config = require('../config/config.js');
 
 function createNeueFraktionEmbed(factionName, user) {
     return new EmbedBuilder()
@@ -196,8 +199,15 @@ function createNeueFraktionResult(factionName, user) {
     const container = new ContainerBuilder()
         .setAccentColor(0x57F287);
 
-    const header = new TextDisplayBuilder()
-        .setContent('# Neue Fraktion gegründet');
+    const thumbnail = new ThumbnailBuilder()
+        .setURL(config.logoUrl);
+
+    const headerText = new TextDisplayBuilder()
+        .setContent('# Neue Fraktion gegründet\nEine neue Fraktion wurde auf dem Server gegründet.');
+
+    const section = new SectionBuilder()
+        .addTextDisplayComponents(headerText)
+        .setThumbnailAccessory(thumbnail);
 
     const separator1 = new SeparatorBuilder()
         .setSpacing(SeparatorSpacingSize.Small)
@@ -205,19 +215,15 @@ function createNeueFraktionResult(factionName, user) {
 
     const content = new TextDisplayBuilder()
         .setContent(
-            'Eine neue Fraktion wurde auf dem Server gegründet.\n\n' +
             `> **Fraktion:** ${factionName}\n` +
             `> **Eingetragen von:** <@${user.id}>\n` +
-            `> **Datum:** <t:${Math.floor(Date.now() / 1000)}:F>`
+            `> **Datum:** <t:${Math.floor(Date.now() / 1000)}:F>\n\n` +
+            `-# ${user.tag}`
         );
 
-    const footer = new TextDisplayBuilder()
-        .setContent(`-# ${user.tag}`);
-
-    container.addTextDisplayComponents(header);
+    container.addSectionComponents(section);
     container.addSeparatorComponents(separator1);
     container.addTextDisplayComponents(content);
-    container.addTextDisplayComponents(footer);
 
     return container;
 }
@@ -226,8 +232,15 @@ function createFraktionsWarnResult(factionName, reason, user, warnCount = 1) {
     const container = new ContainerBuilder()
         .setAccentColor(0xF0B232);
 
-    const header = new TextDisplayBuilder()
-        .setContent('# Fraktionswarnung erteilt');
+    const thumbnail = new ThumbnailBuilder()
+        .setURL(config.logoUrl);
+
+    const headerText = new TextDisplayBuilder()
+        .setContent('# Fraktionswarnung erteilt\nEine Fraktion wurde wegen Regelverstößen verwarnt.');
+
+    const section = new SectionBuilder()
+        .addTextDisplayComponents(headerText)
+        .setThumbnailAccessory(thumbnail);
 
     const separator1 = new SeparatorBuilder()
         .setSpacing(SeparatorSpacingSize.Small)
@@ -235,21 +248,17 @@ function createFraktionsWarnResult(factionName, reason, user, warnCount = 1) {
 
     const content = new TextDisplayBuilder()
         .setContent(
-            'Eine Fraktion wurde wegen Regelverstößen verwarnt.\n\n' +
             `> **Fraktion:** ${factionName}\n` +
             `> **Verwarnungen:** ${warnCount}/3\n` +
             `> **Grund:** ${reason}\n` +
             `> **Verwarnt von:** <@${user.id}>\n` +
-            `> **Datum:** <t:${Math.floor(Date.now() / 1000)}:F>`
+            `> **Datum:** <t:${Math.floor(Date.now() / 1000)}:F>\n\n` +
+            `-# ${user.tag}`
         );
 
-    const footer = new TextDisplayBuilder()
-        .setContent(`-# ${user.tag}`);
-
-    container.addTextDisplayComponents(header);
+    container.addSectionComponents(section);
     container.addSeparatorComponents(separator1);
     container.addTextDisplayComponents(content);
-    container.addTextDisplayComponents(footer);
 
     return container;
 }
@@ -258,8 +267,15 @@ function createFraktionsAufloesungResult(factionName, reason, user) {
     const container = new ContainerBuilder()
         .setAccentColor(0xED4245);
 
-    const header = new TextDisplayBuilder()
-        .setContent('# Fraktion aufgelöst');
+    const thumbnail = new ThumbnailBuilder()
+        .setURL(config.logoUrl);
+
+    const headerText = new TextDisplayBuilder()
+        .setContent('# Fraktion aufgelöst\nEine Fraktion wurde aus dem System entfernt.');
+
+    const section = new SectionBuilder()
+        .addTextDisplayComponents(headerText)
+        .setThumbnailAccessory(thumbnail);
 
     const separator1 = new SeparatorBuilder()
         .setSpacing(SeparatorSpacingSize.Small)
@@ -267,20 +283,16 @@ function createFraktionsAufloesungResult(factionName, reason, user) {
 
     const content = new TextDisplayBuilder()
         .setContent(
-            'Eine Fraktion wurde aus dem System entfernt.\n\n' +
             `> **Fraktion:** ${factionName}\n` +
             `> **Grund:** ${reason}\n` +
             `> **Aufgelöst von:** <@${user.id}>\n` +
-            `> **Datum:** <t:${Math.floor(Date.now() / 1000)}:F>`
+            `> **Datum:** <t:${Math.floor(Date.now() / 1000)}:F>\n\n` +
+            `-# ${user.tag}`
         );
 
-    const footer = new TextDisplayBuilder()
-        .setContent(`-# ${user.tag}`);
-
-    container.addTextDisplayComponents(header);
+    container.addSectionComponents(section);
     container.addSeparatorComponents(separator1);
     container.addTextDisplayComponents(content);
-    container.addTextDisplayComponents(footer);
 
     return container;
 }

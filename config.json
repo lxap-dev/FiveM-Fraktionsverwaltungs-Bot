@@ -1,17 +1,17 @@
 {
     "channels": {
-        "logChannelId": "FRAK UPDATE CHANNEL ID",
-        "factionListChannelId": "FRAK LISTE CHANNEL ID"
+        "logChannelId": "YOUR_LOG_CHANNEL_ID",
+        "factionListChannelId": "YOUR_FACTION_LIST_CHANNEL_ID"
     },
     "roles": {
         "adminRoles": [
-            "ADMIN ROLE 1",
-            "ADMIN ROLE 2",
-            "ADMIN ROLE 3",
-            "ADMIN ROLE 4"
+            "YOUR_ADMIN_ROLE_ID"
         ],
         "testServerRoles": [
-            "TEST ADMIN ROLE 1"
+            "YOUR_TEST_ROLE_ID"
         ]
+    },
+    "branding": {
+        "logoUrl": "https://example.com/your-logo.png"
     }
 }

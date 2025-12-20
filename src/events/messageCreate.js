@@ -8,15 +8,13 @@ module.exports = {
         if (message.author.bot) return;
 
         if (message.content === '!fraktionen') {
-            // Prüfe ob User eine der Admin-Rollen hat
             const hasPermission = config.adminRoles.some(roleId => 
                 message.member.roles.cache.has(roleId)
             );
 
             if (!hasPermission) {
                 return message.reply({ 
-                    content: '**Keine Berechtigung**\nDu hast nicht die erforderliche Rolle.',
-                    flags: MessageFlags.Ephemeral
+                    content: '**Keine Berechtigung**\nDu hast nicht die erforderliche Rolle.'
                 }).then(msg => setTimeout(() => msg.delete().catch(() => {}), 5000));
             }
 

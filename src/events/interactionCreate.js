@@ -10,7 +10,6 @@ const config = require('../config/config.js');
 module.exports = {
     name: 'interactionCreate',
     async execute(interaction) {
-        // Berechtigungsprüfung für Buttons
         if (interaction.isButton()) {
             const hasPermission = config.adminRoles.some(roleId => 
                 interaction.member.roles.cache.has(roleId)
@@ -99,7 +98,6 @@ module.exports = {
                             });
                         }
 
-                        // Automatische Auflösung bei 3 Warns
                         if (result.warns >= 3) {
                             removeFaction(factionName);
                             

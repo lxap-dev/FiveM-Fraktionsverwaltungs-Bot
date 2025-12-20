@@ -6,5 +6,6 @@ module.exports = {
     token: process.env.BOT_TOKEN,
     logChannelId: settings.channels.logChannelId,
     factionListChannelId: settings.channels.factionListChannelId,
-    adminRoles: [...settings.roles.adminRoles, ...settings.roles.testServerRoles]
+    adminRoles: [...settings.roles.adminRoles, ...settings.roles.testServerRoles],
+    logoUrl: settings.branding?.logoUrl || 'https://example.com/your-logo.png'
 };
