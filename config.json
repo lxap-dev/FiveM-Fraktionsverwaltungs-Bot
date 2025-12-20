@@ -1,0 +1,17 @@
+{
+    "channels": {
+        "logChannelId": "YOUR_LOG_CHANNEL_ID",
+        "factionListChannelId": "YOUR_FACTION_LIST_CHANNEL_ID"
+    },
+    "roles": {
+        "adminRoles": [
+            "YOUR_ADMIN_ROLE_ID"
+        ],
+        "testServerRoles": [
+            "YOUR_TEST_ROLE_ID"
+        ]
+    },
+    "branding": {
+        "logoUrl": "https://example.com/your-logo.png"
+    }
+}
