@@ -1,0 +1,17 @@
+{
+    "channels": {
+        "logChannelId": "FRAK UPDATE CHANNEL ID",
+        "factionListChannelId": "FRAK LISTE CHANNEL ID"
+    },
+    "roles": {
+        "adminRoles": [
+            "ADMIN ROLE 1",
+            "ADMIN ROLE 2",
+            "ADMIN ROLE 3",
+            "ADMIN ROLE 4"
+        ],
+        "testServerRoles": [
+            "TEST ADMIN ROLE 1"
+        ]
+    }
+}
