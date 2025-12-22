@@ -195,9 +195,9 @@ function createFraktionsAufloesungComponentsV2(factionName, reason, user) {
     return [header, separator, content];
 }
 
-function createNeueFraktionResult(factionName, user) {
+function createNeueFraktionResult(factionName, factionType, discordLink, user, isStateFaction) {
     const container = new ContainerBuilder()
-        .setAccentColor(0x57F287);
+        .setAccentColor(isStateFaction ? 0x3498db : 0xe74c3c);
 
     const thumbnail = new ThumbnailBuilder()
         .setURL(config.logoUrl);
@@ -216,6 +216,8 @@ function createNeueFraktionResult(factionName, user) {
     const content = new TextDisplayBuilder()
         .setContent(
             `> **Fraktion:** ${factionName}\n` +
+            `> **Typ:** ${factionType}\n` +
+            `> **Discord:** [${factionName}](${discordLink})\n` +
             `> **Eingetragen von:** <@${user.id}>\n` +
             `> **Datum:** <t:${Math.floor(Date.now() / 1000)}:F>\n\n` +
             `-# ${user.tag}`

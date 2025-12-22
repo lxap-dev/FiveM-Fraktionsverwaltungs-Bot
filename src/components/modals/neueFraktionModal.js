@@ -14,8 +14,27 @@ function createNeueFraktionModal() {
         .setMinLength(2)
         .setMaxLength(50);
 
-    const row = new ActionRowBuilder().addComponents(factionNameInput);
-    modal.addComponents(row);
+    const isStateInput = new TextInputBuilder()
+        .setCustomId('faction_is_state')
+        .setLabel('Staatliche Fraktion? (Ja/Nein)')
+        .setPlaceholder('Ja oder Nein')
+        .setStyle(TextInputStyle.Short)
+        .setRequired(true)
+        .setMaxLength(10);
+
+    const discordInput = new TextInputBuilder()
+        .setCustomId('faction_discord')
+        .setLabel('Discord-Server Link')
+        .setPlaceholder('https://discord.gg/...')
+        .setStyle(TextInputStyle.Short)
+        .setRequired(true)
+        .setMaxLength(100);
+
+    const row1 = new ActionRowBuilder().addComponents(factionNameInput);
+    const row2 = new ActionRowBuilder().addComponents(isStateInput);
+    const row3 = new ActionRowBuilder().addComponents(discordInput);
+
+    modal.addComponents(row1, row2, row3);
 
     return modal;
 }

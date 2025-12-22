@@ -1,4 +1,4 @@
-const { Client, GatewayIntentBits, Events } = require('discord.js');
+const { Client, GatewayIntentBits, Events, REST, Routes, SlashCommandBuilder } = require('discord.js');
 const config = require('./config/config.js');
 
 // Event Handler imports
@@ -15,8 +15,31 @@ const client = new Client({
     ]
 });
 
-// Events registrieren (ClientReady statt ready)
-client.once(Events.ClientReady, () => ready.execute(client));
+// Slash Commands definieren
+const commands = [
+    new SlashCommandBuilder()
+        .setName('setup')
+        .setDescription('Öffnet das Fraktionsverwaltungs-Panel')
+].map(command => command.toJSON());
+
+// Events registrieren
+client.once(Events.ClientReady, async () => {
+    ready.execute(client);
+    
+    // Slash Commands registrieren
+    const rest = new REST({ version: '10' }).setToken(config.token);
+    try {
+        console.log('[INFO] Registriere Slash Commands...');
+        await rest.put(
+            Routes.applicationCommands(client.user.id),
+            { body: commands }
+        );
+        console.log('[INFO] Slash Commands erfolgreich registriert!');
+    } catch (error) {
+        console.error('[ERROR] Slash Commands konnten nicht registriert werden:', error);
+    }
+});
+
 client.on(Events.InteractionCreate, (interaction) => interactionCreate.execute(interaction));
 client.on(Events.MessageCreate, (message) => messageCreate.execute(message));
 

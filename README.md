@@ -1,11 +1,11 @@
-# 🎮 FiveM Fraktionsverwaltung
+# 🎮 FiveM Fraktionsverwaltungs-Bot
 
-Ein Discord Bot zur Verwaltung von Fraktionen auf FiveM Servern. Erstelle, verwarne und löse Fraktionen auf - alles direkt über Discord.
+Ein Discord Bot zur Verwaltung von Fraktionen auf FiveM Servern. Mit **Discord Components V2** für moderne Embeds und interaktive Buttons.
 
-![Version](https://img.shields.io/badge/Version-1.0.0-purple)
-![Discord.js](https://img.shields.io/badge/Discord.js-v14-blue)
-![Node.js](https://img.shields.io/badge/Node.js-v18+-green)
-![Made by](https://img.shields.io/badge/Made%20by-Synzx-ff69b4)
+![Version](https://img.shields.io/badge/Version-1.1.0-blue)
+![Discord.js](https://img.shields.io/badge/Discord.js-v14-5865F2)
+![Node.js](https://img.shields.io/badge/Node.js-18+-339933)
+![License](https://img.shields.io/badge/License-MIT-green)
 
 ---
 
@@ -22,33 +22,60 @@ Ein Discord Bot zur Verwaltung von Fraktionen auf FiveM Servern. Erstelle, verwa
 
 - [Entwickler](#-entwickler)
 - [Features](#-features)
+- [Screenshots](#-screenshots)
 - [Voraussetzungen](#-voraussetzungen)
 - [Installation](#-installation)
 - [Konfiguration](#-konfiguration)
-- [Verwendung](#-verwendung)
-- [FiveM Integration](#-fivem-integration)
 - [Befehle](#-befehle)
-- [Ordnerstruktur](#-ordnerstruktur)
+- [Projektstruktur](#-projektstruktur)
+- [Changelog](#-changelog)
 - [FAQ](#-faq)
+- [Contributing](#-contributing)
+- [Lizenz](#-lizenz)
+- [Support](#-support)
+- [Credits](#-credits)
 
 ---
 
 ## ✨ Features
 
-### Fraktionsverwaltung
-- **Fraktion gründen** - Neue Fraktionen im System registrieren
-- **Fraktion verwarnen** - Verwarnungen mit Begründung aussprechen
-- **Fraktion auflösen** - Fraktionen aus dem System entfernen
-- **Automatische Auflösung** - Nach 3 Verwarnungen wird eine Fraktion automatisch aufgelöst
+- 🏢 **Fraktionen erstellen** - Staatliche & Bad Fraktionen
+- ⚠️ **Verwarnungssystem** - Automatische Auflösung bei 3 Verwarnungen
+- 🗑️ **Fraktionen auflösen** - Mit Protokollierung
+- 📋 **Automatische Fraktionsliste** - Getrennt nach Typ (Staatlich/Bad)
+- 🔗 **Discord-Links** - Direkte Verlinkung zu Fraktions-Discords
+- 📝 **Log-System** - Alle Aktionen werden protokolliert
+- 🎨 **Components V2** - Moderne Discord Embeds
 
-### Übersicht & Protokoll
-- **Fraktionsliste** - Automatisch aktualisierte Liste aller Fraktionen
-- **Log-System** - Alle Aktionen werden protokolliert
-- **Statistiken** - Aktive Fraktionen und Verwarnungen auf einen Blick
+---
 
-### Sicherheit
-- **Rollenbasierte Berechtigung** - Nur autorisierte Rollen können den Bot nutzen
-- **Persistente Speicherung** - Daten bleiben auch nach Neustart erhalten
+## 📸 Screenshots
+
+### Admin Panel
+```
+╔═══════════════════════════════════════╗
+║     🏢 Fraktionsverwaltung            ║
+║                                       ║
+║  [➕ Neue Fraktion]                   ║
+║  [⚠️ Fraktion verwarnen]              ║
+║  [🗑️ Fraktion auflösen]               ║
+╚═══════════════════════════════════════╝
+```
+
+### Fraktionsliste
+```
+╔═══════════════════════════════════════╗
+║     📜 Fraktionsübersicht             ║
+╠═══════════════════════════════════════╣
+║  🏛️ Staatliche Fraktionen             ║
+║  1. LSPD (Discord-Link)               ║
+║  2. LSMD (Discord-Link)               ║
+╠═══════════════════════════════════════╣
+║  💀 Bad Fraktionen                    ║
+║  1. Grove Street (Discord-Link)       ║
+║  2. Ballas (Discord-Link)             ║
+╚═══════════════════════════════════════╝
+```
 
 ---
 
@@ -56,242 +83,149 @@ Ein Discord Bot zur Verwaltung von Fraktionen auf FiveM Servern. Erstelle, verwa
 
 - [Node.js](https://nodejs.org/) v18 oder höher
 - [Discord Bot Token](https://discord.com/developers/applications)
-- Discord Server mit Administrator-Rechten
 
 ---
 
 ## 🚀 Installation
 
-### Schritt 1: Repository herunterladen
-
+### 1. Repository klonen
 ```bash
-git clone <repository-url>
-cd fivem-faction-bot
+git clone https://github.com/dxe-synzx/FiveM-Fraktionsverwaltungs-Bot.git
+cd FiveM-Fraktionsverwaltungs-Bot
 ```
 
-Oder als ZIP herunterladen und entpacken.
-
-### Schritt 2: Abhängigkeiten installieren
-
+### 2. Dependencies installieren
 ```bash
 npm install
 ```
 
-### Schritt 3: Discord Bot erstellen
+### 3. Konfiguration erstellen
 
-1. Gehe zu [Discord Developer Portal](https://discord.com/developers/applications)
-2. Klicke auf **"New Application"**
-3. Gib einen Namen ein (z.B. "Fraktionsverwaltung")
-4. Gehe zu **"Bot"** → **"Add Bot"**
-5. Kopiere den **Token** (wird später benötigt)
-6. Aktiviere unter **"Privileged Gateway Intents"**:
-   - ✅ Message Content Intent
-   - ✅ Server Members Intent
+#### `.env` Datei erstellen:
+```env
+BOT_TOKEN=dein_bot_token_hier
+```
 
-### Schritt 4: Bot einladen
+#### `src/config/config.js` anpassen:
+```javascript
+module.exports = {
+    token: process.env.BOT_TOKEN,
+    
+    // Channel IDs
+    logChannelId: 'DEINE_LOG_CHANNEL_ID',
+    factionListChannelId: 'DEINE_FRAKTIONSLISTE_CHANNEL_ID',
+    
+    // Admin Rollen (können den Bot bedienen)
+    adminRoles: [
+        'ROLLE_ID_1',
+        'ROLLE_ID_2'
+    ],
+    
+    // Branding
+    logoUrl: 'https://deine-domain.de/logo.png'
+};
+```
 
-1. Gehe zu **"OAuth2"** → **"URL Generator"**
-2. Wähle bei **Scopes**: `bot`, `applications.commands`
-3. Wähle bei **Bot Permissions**:
-   - Send Messages
-   - Embed Links
-   - Read Message History
-   - Use External Emojis
-   - Manage Messages
-4. Kopiere die generierte URL und öffne sie im Browser
-5. Wähle deinen Server aus und bestätige
+### 4. Bot starten
+
+**Windows:**
+```bash
+start.bat
+```
+
+**Linux/Mac:**
+```bash
+node src/index.js
+```
 
 ---
 
 ## ⚙️ Konfiguration
 
-### .env Datei
-
-Erstelle eine `.env` Datei im Hauptverzeichnis:
-
-```env
-BOT_TOKEN=dein_bot_token_hier
-```
-
-### config.json
-
-Bearbeite die `config.json` im Hauptverzeichnis:
-
+### Fraktionsdaten (`data/factions.json`)
 ```json
 {
-    "channels": {
-        "logChannelId": "DEINE_LOG_CHANNEL_ID",
-        "factionListChannelId": "DEINE_FRAKTIONSLISTEN_CHANNEL_ID"
-    },
-    "roles": {
-        "adminRoles": [
-            "ADMIN_ROLLE_ID_1",
-            "ADMIN_ROLLE_ID_2"
-        ],
-        "testServerRoles": [
-            "TEST_ROLLE_ID"
-        ]
-    }
+    "factions": [
+        {
+            "name": "Los Santos Police Department",
+            "isStateFaction": true,
+            "discordLink": "https://discord.gg/...",
+            "warns": 0,
+            "createdAt": 1703123456789,
+            "createdBy": "username"
+        }
+    ],
+    "listMessageId": "123456789",
+    "listChannelId": "123456789"
 }
 ```
 
-#### Channel IDs finden:
-1. Discord Einstellungen → Erweitert → **Entwicklermodus aktivieren**
-2. Rechtsklick auf Channel → **"ID kopieren"**
-
-#### Rollen IDs finden:
-1. Server Einstellungen → Rollen
-2. Rechtsklick auf Rolle → **"ID kopieren"**
-
 ---
 
-## 🎯 Verwendung
-
-### Bot starten
-
-**Windows (start.bat):**
-```bash
-start.bat
-```
-
-**Manuell:**
-```bash
-node src/index.js
-```
-
-### Admin-Panel aufrufen
-
-Schreibe in einen beliebigen Channel:
-```
-!fraktionen
-```
-
-Es erscheint ein Panel mit drei Buttons:
-- **Fraktion gründen** - Öffnet ein Formular zur Fraktionserstellung
-- **Verwarnung erteilen** - Öffnet ein Formular zur Verwarnung
-- **Fraktion auflösen** - Öffnet ein Formular zur Auflösung
-
-### Ablauf
-
-1. **Fraktion gründen**
-   - Button klicken
-   - Fraktionsname eingeben
-   - Bestätigen
-   - → Fraktion erscheint in der Fraktionsliste
-   - → Log-Eintrag wird erstellt
-
-2. **Fraktion verwarnen**
-   - Button klicken
-   - Fraktionsname eingeben
-   - Begründung eingeben
-   - Bestätigen
-   - → Verwarnung wird in der Liste angezeigt
-   - → Log-Eintrag wird erstellt
-   - → Bei 3 Verwarnungen: Automatische Auflösung
-
-3. **Fraktion auflösen**
-   - Button klicken
-   - Fraktionsname eingeben
-   - Begründung eingeben
-   - Bestätigen
-   - → Fraktion wird aus der Liste entfernt
-   - → Log-Eintrag wird erstellt
-
----
-
-## 🖥️ FiveM Integration
-
-Der Bot kann direkt mit deinem FiveM Server starten und stoppen.
-
-### Installation auf FiveM Server
-
-1. Kopiere den gesamten `fivem-faction-bot` Ordner in deinen `resources` Ordner:
-
-```
-resources/
-└── fivem-faction-bot/
-    ├── fivem-resource/
-    │   ├── fxmanifest.lua
-    │   └── server.js
-    ├── src/
-    ├── data/
-    ├── config.json
-    ├── .env
-    └── package.json
-```
-
-2. In deiner `server.cfg` hinzufügen:
-
-```cfg
-ensure fivem-faction-bot/fivem-resource
-```
-
-3. Server starten - Bot startet automatisch!
-
-### FiveM Konsolen-Befehle
+## 📋 Befehle
 
 | Befehl | Beschreibung |
 |--------|--------------|
-| `startbot` | Startet den Discord Bot |
-| `stopbot` | Stoppt den Discord Bot |
-| `restartbot` | Startet den Bot neu |
+| `/setup` | Öffnet das Admin-Panel (Slash Command) |
+| `!fraktionen` | Öffnet das Admin-Panel (Message Command) |
 
 ---
 
-## 📝 Befehle
-
-### Discord Befehle
-
-| Befehl | Beschreibung | Berechtigung |
-|--------|--------------|--------------|
-| `!fraktionen` | Öffnet das Admin-Panel | Admin-Rolle |
-
-### Buttons
-
-| Button | Beschreibung |
-|--------|--------------|
-| Fraktion gründen | Neue Fraktion erstellen |
-| Verwarnung erteilen | Fraktion verwarnen |
-| Fraktion auflösen | Fraktion löschen |
-
----
-
-## 📁 Ordnerstruktur
+## 📁 Projektstruktur
 
 ```
 fivem-faction-bot/
+├── 📁 data/
+│   └── factions.json          # Fraktionsdaten
 ├── 📁 src/
-│   ├── 📁 config/
-│   │   └── config.js           # Konfiguration laden
+│   ├── 📁 commands/
+│   │   └── setup.js
 │   ├── 📁 components/
 │   │   └── 📁 modals/
 │   │       ├── neueFraktionModal.js
 │   │       ├── fraktionsWarnModal.js
 │   │       └── fraktionsAufloesungModal.js
+│   ├── 📁 config/
+│   │   └── config.js
 │   ├── 📁 embeds/
-│   │   ├── adminEmbed.js       # Admin-Panel Design
-│   │   ├── resultEmbed.js      # Log-Einträge Design
-│   │   └── factionListEmbed.js # Fraktionsliste Design
+│   │   ├── adminEmbed.js
+│   │   ├── factionListEmbed.js
+│   │   └── resultEmbed.js
 │   ├── 📁 events/
-│   │   ├── ready.js            # Bot Start Event
-│   │   ├── messageCreate.js    # Befehl Handler
-│   │   └── interactionCreate.js # Button/Modal Handler
+│   │   ├── interactionCreate.js
+│   │   ├── messageCreate.js
+│   │   └── ready.js
 │   ├── 📁 utils/
-│   │   ├── factionManager.js   # Fraktionen verwalten
-│   │   └── updateFactionList.js # Liste aktualisieren
-│   └── index.js                # Hauptdatei
-├── 📁 data/
-│   └── factions.json           # Fraktionen Datenbank
-├── 📁 fivem-resource/
-│   ├── fxmanifest.lua          # FiveM Manifest
-│   ├── server.js               # FiveM Server Script
-│   └── README.md
-├── config.json                 # Bot Konfiguration
-├── .env                        # Bot Token
+│   │   ├── factionManager.js
+│   │   └── updateFactionList.js
+│   └── index.js
+├── .env
+├── .gitignore
 ├── package.json
-├── start.bat                   # Windows Starter
-└── README.md
+├── README.md
+└── start.bat
 ```
+
+---
+
+## 📝 Changelog
+
+### v1.1.0 (Aktuell)
+- ✨ **Components V2** - Neue Discord Embed Struktur
+- ✨ **Staatliche & Bad Fraktionen** getrennt in der Liste
+- ✨ **Discord-Link** für jede Fraktion
+- ✨ **Fraktionsliste wird bearbeitet** statt neu gesendet
+- ✨ **/setup** Slash-Command hinzugefügt
+- 🔧 Modal nur noch 3 Felder (Name, Typ, Discord)
+- 🔧 Automatische Aktualisierung der Fraktionsliste
+- 🔧 Bessere Fehlerbehandlung
+
+### v1.0.0
+- 🎉 Erste stabile Version
+- ✨ Fraktionen erstellen, verwarnen, auflösen
+- ✨ Verwarnungssystem (3 Warns = Auflösung)
+- ✨ Log-System
+- ✨ Admin-Panel mit Buttons
 
 ---
 
@@ -316,12 +250,12 @@ fivem-faction-bot/
 - Stelle sicher, dass die Resource richtig eingetragen ist
 
 ### Wie füge ich weitere Admin-Rollen hinzu?
-Bearbeite die `config.json` und füge weitere Rollen-IDs hinzu:
-```json
-"adminRoles": [
-    "erste_rolle_id",
-    "zweite_rolle_id",
-    "neue_rolle_id"
+Bearbeite die `src/config/config.js` und füge weitere Rollen-IDs hinzu:
+```javascript
+adminRoles: [
+    'erste_rolle_id',
+    'zweite_rolle_id',
+    'neue_rolle_id'
 ]
 ```
 
@@ -330,43 +264,35 @@ Alle Fraktionsdaten werden in `data/factions.json` gespeichert.
 
 ---
 
-## 🎨 Anpassung
+## 🤝 Contributing
 
-### Farben ändern
+Beiträge sind willkommen! Erstelle einfach einen Pull Request.
 
-Die Farben sind in den Embed-Dateien definiert:
-
-| Datei | Farbe | Hex-Code |
-|-------|-------|----------|
-| adminEmbed.js | Lila | `0x9B59B6` |
-| factionListEmbed.js | Lila | `0x9B59B6` |
-| resultEmbed.js (Neu) | Grün | `0x57F287` |
-| resultEmbed.js (Warn) | Orange | `0xF0B232` |
-| resultEmbed.js (Auflösung) | Rot | `0xED4245` |
-
-### Texte ändern
-
-Alle Texte können in den jeweiligen Embed-Dateien unter `src/embeds/` angepasst werden.
+1. Fork das Repository
+2. Erstelle einen Feature Branch (`git checkout -b feature/NeuesFeature`)
+3. Commit deine Änderungen (`git commit -m 'Add: Neues Feature'`)
+4. Push zum Branch (`git push origin feature/NeuesFeature`)
+5. Erstelle einen Pull Request
 
 ---
 
 ## 📄 Lizenz
 
-Dieses Projekt steht unter der MIT Lizenz.
-
-© 2024 Synzx - Alle Rechte vorbehalten.
+Dieses Projekt ist unter der MIT-Lizenz lizenziert. Siehe [LICENSE](LICENSE) für Details.
 
 ---
 
-## 💜 Support & Credits
+## 💬 Support
 
-**Entwickelt von Synzx**
+Bei Fragen oder Problemen erstelle ein [Issue](https://github.com/dxe-synzx/FiveM-Fraktionsverwaltungs-Bot/issues).
 
-Bei Fragen oder Problemen:
-- Erstelle ein Issue auf GitHub
-- Discord: `zollfahndungsdienst`
+---
 
-Wenn dir das Projekt gefällt, lass gerne einen ⭐ da!
+## ⭐ Credits
+
+Entwickelt von [dxe-synzx](https://github.com/dxe-synzx)
+
+Wenn dir das Projekt gefällt, gib ihm einen ⭐!
 
 ---
 
@@ -374,6 +300,6 @@ Wenn dir das Projekt gefällt, lass gerne einen ⭐ da!
 
 **Made with 💜 by Synzx**
 
-*FiveM Fraktionsverwaltung v1.0.0*
+*FiveM Fraktionsverwaltungs-Bot v1.1.0*
 
 </div>

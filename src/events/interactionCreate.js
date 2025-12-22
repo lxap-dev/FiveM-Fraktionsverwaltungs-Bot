@@ -3,6 +3,7 @@ const { createNeueFraktionModal } = require('../components/modals/neueFraktionMo
 const { createFraktionsWarnModal } = require('../components/modals/fraktionsWarnModal.js');
 const { createFraktionsAufloesungModal } = require('../components/modals/fraktionsAufloesungModal.js');
 const { createNeueFraktionResult, createFraktionsWarnResult, createFraktionsAufloesungResult } = require('../embeds/resultEmbed.js');
+const { createAdminComponentsV2 } = require('../embeds/adminEmbed.js');
 const { addFaction, warnFaction, removeFaction } = require('../utils/factionManager.js');
 const { updateFactionList } = require('../utils/updateFactionList.js');
 const config = require('../config/config.js');
@@ -10,6 +11,30 @@ const config = require('../config/config.js');
 module.exports = {
     name: 'interactionCreate',
     async execute(interaction) {
+        // Slash Command Handler
+        if (interaction.isChatInputCommand()) {
+            if (interaction.commandName === 'setup') {
+                const hasPermission = config.adminRoles.some(roleId => 
+                    interaction.member.roles.cache.has(roleId)
+                );
+
+                if (!hasPermission) {
+                    return interaction.reply({ 
+                        content: '**Keine Berechtigung**\nDu hast nicht die erforderliche Rolle.',
+                        flags: MessageFlags.Ephemeral
+                    });
+                }
+
+                const container = createAdminComponentsV2();
+
+                await interaction.reply({
+                    components: [container],
+                    flags: MessageFlags.IsComponentsV2
+                });
+            }
+        }
+
+        // Button Handler
         if (interaction.isButton()) {
             const hasPermission = config.adminRoles.some(roleId => 
                 interaction.member.roles.cache.has(roleId)
@@ -39,6 +64,7 @@ module.exports = {
             }
         }
 
+        // Modal Handler
         if (interaction.isModalSubmit()) {
             try {
                 const logChannel = interaction.client.channels.cache.get(config.logChannelId);
@@ -46,8 +72,13 @@ module.exports = {
                 switch (interaction.customId) {
                     case 'neue_fraktion_modal': {
                         const factionName = interaction.fields.getTextInputValue('faction_name');
+                        const isStateInput = interaction.fields.getTextInputValue('faction_is_state').toLowerCase();
+                        const discordLink = interaction.fields.getTextInputValue('faction_discord');
+
+                        const isStateFaction = isStateInput === 'ja' || isStateInput === 'yes' || isStateInput === 'j';
+                        const factionType = isStateFaction ? 'Staatliche Fraktion' : 'Bad Fraktion';
                         
-                        const result = addFaction(factionName, interaction.user.tag);
+                        const result = addFaction(factionName, isStateFaction, discordLink, interaction.user.tag);
                         
                         if (!result.success) {
                             await interaction.reply({ 
@@ -57,7 +88,7 @@ module.exports = {
                             return;
                         }
 
-                        const container = createNeueFraktionResult(factionName, interaction.user);
+                        const container = createNeueFraktionResult(factionName, factionType, discordLink, interaction.user, isStateFaction);
 
                         if (logChannel) {
                             await logChannel.send({ 
@@ -69,7 +100,7 @@ module.exports = {
                         await updateFactionList(interaction.client);
 
                         await interaction.reply({ 
-                            content: `**Erledigt**\nDie Fraktion **${factionName}** wurde gegründet.\n-# Protokoll wurde erstellt`, 
+                            content: `**Erledigt**\nDie Fraktion **${factionName}** wurde als **${factionType}** gegründet.\n-# Protokoll wurde erstellt`, 
                             flags: MessageFlags.Ephemeral
                         });
                         break;

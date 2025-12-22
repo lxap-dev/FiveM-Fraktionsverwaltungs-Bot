@@ -1,20 +1,24 @@
 @echo off
 chcp 65001 >nul
+setlocal EnableDelayedExpansion
 title Fraktionsverwaltung - FiveM Server
 mode con: cols=75 lines=40
 color 0D
+
+REM Setze Console Font auf Consolas (unterstützt Unicode)
+reg add "HKCU\Console" /v "FaceName" /t REG_SZ /d "Consolas" /f >nul 2>nul
 
 :start
 cls
 echo.
 echo  ╔═══════════════════════════════════════════════════════════════════════╗
 echo  ║                                                                       ║
-echo  ║   ███████╗██████╗  █████╗ ██╗  ██╗████████╗██╗ ██████╗ ███╗   ██╗    ║
-echo  ║   ██╔════╝██╔══██╗██╔══██╗██║ ██╔╝╚══██╔══╝██║██╔═══██╗████╗  ██║    ║
-echo  ║   █████╗  ██████╔╝███████║█████╔╝    ██║   ██║██║   ██║██╔██╗ ██║    ║
-echo  ║   ██╔══╝  ██╔══██╗██╔══██║██╔═██╗    ██║   ██║██║   ██║██║╚██╗██║    ║
-echo  ║   ██║     ██║  ██║██║  ██║██║  ██╗   ██║   ██║╚██████╔╝██║ ╚████║    ║
-echo  ║   ╚═╝     ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝   ╚═╝   ╚═╝ ╚═════╝ ╚═╝  ╚═══╝    ║
+echo  ║   ███████╗██████╗  █████╗ ██╗  ██╗████████╗██╗ ██████╗ ███╗   ██╗     ║
+echo  ║   ██╔════╝██╔══██╗██╔══██╗██║ ██╔╝╚══██╔══╝██║██╔═══██╗████╗  ██║     ║
+echo  ║   █████╗  ██████╔╝███████║█████╔╝    ██║   ██║██║   ██║██╔██╗ ██║     ║
+echo  ║   ██╔══╝  ██╔══██╗██╔══██║██╔═██╗    ██║   ██║██║   ██║██║╚██╗██║     ║
+echo  ║   ██║     ██║  ██║██║  ██║██║  ██╗   ██║   ██║╚██████╔╝██║ ╚████║     ║
+echo  ║   ╚═╝     ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝   ╚═╝   ╚═╝ ╚═════╝ ╚═╝  ╚═══╝     ║
 echo  ║                                                                       ║
 echo  ║                    » VERWALTUNGSSYSTEM v1.0 «                         ║
 echo  ║                                                                       ║
@@ -23,7 +27,7 @@ echo.
 
 cd /d "%~dp0"
 
-:: Prüfe Node.js Installation
+:: Pruefe Node.js Installation
 where node >nul 2>nul
 if %errorlevel% neq 0 (
     echo  ┌───────────────────────────────────────────────────────────────────────┐
@@ -35,7 +39,7 @@ if %errorlevel% neq 0 (
     exit
 )
 
-:: Prüfe ob node_modules existiert
+:: Pruefe ob node_modules existiert
 if not exist "node_modules" (
     echo  ┌───────────────────────────────────────────────────────────────────────┐
     echo  │  [~] Erstinstallation erkannt                                         │
@@ -50,7 +54,7 @@ if not exist "node_modules" (
     echo.
 )
 
-:: Prüfe ob .env existiert
+:: Pruefe ob .env existiert
 if not exist ".env" (
     echo  ┌───────────────────────────────────────────────────────────────────────┐
     echo  │  [X] Konfigurationsdatei nicht gefunden!                              │
@@ -58,8 +62,6 @@ if not exist ".env" (
     echo  │      Erstelle eine .env Datei mit folgendem Inhalt:                   │
     echo  │                                                                       │
     echo  │      BOT_TOKEN=dein_bot_token                                         │
-    echo  │      LOG_CHANNEL_ID=deine_channel_id                                  │
-    echo  │      FACTION_LIST_CHANNEL_ID=deine_channel_id                         │
     echo  └───────────────────────────────────────────────────────────────────────┘
     echo.
     pause
@@ -76,7 +78,7 @@ echo  ╔═══════════════════════�
 echo  ║                                                                       ║
 echo  ║  [OK] Status: ONLINE                                                  ║
 echo  ║                                                                       ║
-echo  ║       » Befehl:    !fraktionen                                        ║
+echo  ║       » Befehl:    /setup                                             ║
 echo  ║       » Version:   1.0.0                                              ║
 echo  ║                                                                       ║
 echo  ║       Druecke STRG+C um das System zu beenden.                        ║

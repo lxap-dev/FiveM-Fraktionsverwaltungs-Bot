@@ -1,7 +1,7 @@
 {
   "name": "fivem-faction-bot",
-  "version": "1.0.0",
-  "description": "A Discord bot for managing factions in a FiveM server.",
+  "version": "1.1.0",
+  "description": "Ein Discord Bot zur Verwaltung von Fraktionen auf FiveM Servern.",
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",
@@ -9,17 +9,22 @@
   },
   "dependencies": {
     "discord.js": "^14.0.0",
-    "dotenv": "^10.0.0"
+    "dotenv": "^16.0.0"
   },
   "devDependencies": {
-    "nodemon": "^2.0.0"
+    "nodemon": "^3.0.0"
   },
   "keywords": [
     "discord",
     "bot",
     "fivem",
-    "factions"
+    "factions",
+    "roleplay"
   ],
-  "author": "Your Name",
-  "license": "MIT"
+  "author": "Synzx",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dxe-synzx/FiveM-Fraktionsverwaltungs-Bot.git"
+  }
 }

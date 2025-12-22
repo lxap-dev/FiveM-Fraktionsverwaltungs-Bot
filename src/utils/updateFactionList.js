@@ -1,32 +1,45 @@
 const { MessageFlags } = require('discord.js');
 const { createFactionListComponentsV2 } = require('../embeds/factionListEmbed.js');
+const { getListMessage, setListMessage } = require('./factionManager.js');
 const config = require('../config/config.js');
-
-let factionListMessageId = null;
 
 async function updateFactionList(client) {
     try {
-        const channel = client.channels.cache.get(config.factionListChannelId);
-        if (!channel) {
-            console.log('[FEHLER] Fraktionslisten-Channel nicht gefunden');
+        const listChannel = client.channels.cache.get(config.factionListChannelId);
+        if (!listChannel) {
+            console.log('[WARNUNG] Fraktionslisten-Channel nicht gefunden');
             return;
         }
 
         const container = createFactionListComponentsV2();
+        const { messageId } = getListMessage();
 
-        const messages = await channel.messages.fetch({ limit: 10 });
-        const botMessages = messages.filter(msg => msg.author.id === client.user.id);
-        
-        for (const [, msg] of botMessages) {
-            await msg.delete().catch(() => {});
+        // Versuche die bestehende Nachricht zu bearbeiten
+        if (messageId) {
+            try {
+                const existingMessage = await listChannel.messages.fetch(messageId);
+                
+                await existingMessage.edit({
+                    components: [container],
+                    flags: MessageFlags.IsComponentsV2
+                });
+                
+                console.log('[INFO] Fraktionsliste wurde aktualisiert');
+                return;
+            } catch (error) {
+                // Nachricht existiert nicht mehr, neue erstellen
+                console.log('[INFO] Alte Nachricht nicht gefunden, erstelle neue...');
+            }
         }
 
-        const newMessage = await channel.send({ 
+        // Neue Nachricht senden und ID speichern
+        const newMessage = await listChannel.send({
             components: [container],
             flags: MessageFlags.IsComponentsV2
         });
-        factionListMessageId = newMessage.id;
-        console.log('[INFO] Fraktionsliste erstellt');
+
+        setListMessage(listChannel.id, newMessage.id);
+        console.log('[INFO] Neue Fraktionsliste erstellt und ID gespeichert');
 
     } catch (error) {
         console.error('[FEHLER] Fraktionsliste konnte nicht aktualisiert werden:', error);
