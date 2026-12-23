@@ -14,7 +14,7 @@ Ein Discord Bot zur Verwaltung von Fraktionen auf FiveM Servern. Mit **Discord C
 **Made with 💜 by Synzx**
 
 - Discord: `zollfahndungsdienst`
-- GitHub: [dxe-synzx](https://github.com/dxe-synzx)
+- GitHub: [lxap-dev](https://github.com/lxap-dev)
 
 ---
 
@@ -90,7 +90,7 @@ Ein Discord Bot zur Verwaltung von Fraktionen auf FiveM Servern. Mit **Discord C
 
 ### 1. Repository klonen
 ```bash
-git clone https://github.com/dxe-synzx/FiveM-Fraktionsverwaltungs-Bot.git
+git clone https://github.com/lxap-dev/FiveM-Fraktionsverwaltungs-Bot.git
 cd FiveM-Fraktionsverwaltungs-Bot
 ```
 
@@ -284,13 +284,13 @@ Dieses Projekt ist unter der MIT-Lizenz lizenziert. Siehe [LICENSE](LICENSE) fü
 
 ## 💬 Support
 
-Bei Fragen oder Problemen erstelle ein [Issue](https://github.com/dxe-synzx/FiveM-Fraktionsverwaltungs-Bot/issues).
+Bei Fragen oder Problemen erstelle ein [Issue](https://github.com/lxap-dev/FiveM-Fraktionsverwaltungs-Bot/issues).
 
 ---
 
 ## ⭐ Credits
 
-Entwickelt von [dxe-synzx](https://github.com/dxe-synzx)
+Entwickelt von [lxap-dev](https://github.com/lxap-dev)
 
 Wenn dir das Projekt gefällt, gib ihm einen ⭐!
 
