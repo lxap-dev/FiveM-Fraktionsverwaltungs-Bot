@@ -11,7 +11,7 @@ Ein Discord Bot zur Verwaltung von Fraktionen auf FiveM Servern. Mit **Discord C
 
 ## 👨‍💻 Entwickler
 
-**Made with 💜 by Synzx**
+**Made with 💜 by Lxap**
 
 - Discord: `zollfahndungsdienst`
 - GitHub: [lxap-dev](https://github.com/lxap-dev)
@@ -298,7 +298,7 @@ Wenn dir das Projekt gefällt, gib ihm einen ⭐!
 
 <div align="center">
 
-**Made with 💜 by Synzx**
+**Made with 💜 by Lxap**
 
 *FiveM Fraktionsverwaltungs-Bot v1.1.0*
 
