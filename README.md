@@ -101,6 +101,8 @@ npm install
 ### 3. Konfiguration erstellen
 
 #### `.env` Datei erstellen:
+
+Kopiere `.env.example` zu `.env` und trage dort deinen Bot-Token ein. Die `.env` wird nicht mit hochgeladen.
 ```env
 BOT_TOKEN=dein_bot_token_hier
 ```
@@ -198,7 +200,7 @@ fivem-faction-bot/
 │   │   ├── factionManager.js
 │   │   └── updateFactionList.js
 │   └── index.js
-├── .env
+├── .env.example
 ├── .gitignore
 ├── package.json
 ├── README.md
